@@ -1,0 +1,11 @@
+**/node_modules
+apps/client/.nuxt
+apps/client/.output
+apps/client/dist
+apps/client/public/data
+apps/server/target
+apps/server/.bsp
+.git
+.idea
+.vscode
+**/.DS_Store

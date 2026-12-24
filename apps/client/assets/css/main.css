@@ -1,0 +1,56 @@
+html,
+body,
+#__nuxt {
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(1200px 700px at 78% -10%, #243c41 0%, transparent 60%), #0e1a1d;
+  color: #e8eeea;
+  font-family: 'Sora', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #79a3ab;
+  outline-offset: 2px;
+}
+
+.logo-mark {
+  display: block;
+}
+
+.brand:hover .logo-mark {
+  animation: ring-turn 6s linear infinite;
+  transform-origin: 50% 55%;
+}
+
+@keyframes ring-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .logo-mark {
+    animation: none;
+  }
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #5b787f transparent;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] > summary .chev {
+  transform: rotate(90deg);
+}

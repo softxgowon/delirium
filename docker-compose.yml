@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: delirium
+      POSTGRES_PASSWORD: delirium
+      POSTGRES_DB: delirium
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U delirium"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/delirium
+      DB_USER: delirium
+      DB_PASSWORD: delirium
+      DATA_PATH: /data/drugs.json
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/client/Dockerfile
+    ports:
+      - "8086:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
